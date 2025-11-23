@@ -26,6 +26,10 @@
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
+.deepdive__inner > * {
+  min-width: 0;
+}
+
 .deepdive__inner.in-view {
   opacity: 1;
   transform: translateY(0);
@@ -41,6 +45,8 @@
 
 .deepdive__content {
   max-width: 550px;
+  min-width: 0;
+  width: 100%;
 }
 
 .deepdive__label {
@@ -91,12 +97,25 @@
 .deepdive__visual {
   position: relative;
   height: 340px;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+
+.deepdive__visual img,
+.deepdive__visual svg,
+.deepdive__visual video,
+.deepdive__visual canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* Deepdive Visual - Faint grid pattern */
 .deepdive__visual-placeholder {
   aspect-ratio: 16 / 10;
   width: 100%;
+  max-width: 100%;
   height: auto;
   min-height: 350px;
   background: linear-gradient(135deg, #FAFBFC 0%, #F5F7FA 100%);
@@ -107,6 +126,7 @@
   position: relative;
   overflow: hidden;
   transform: translateY(0);
+  box-sizing: border-box;
 }
 
 /* Grid pattern overlay */
@@ -165,7 +185,18 @@
   }
   
   .deepdive__inner {
+    grid-template-columns: 1fr;
     gap: var(--space-lg);
+  }
+  
+  .deepdive__inner > *,
+  .deepdive__grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  
+  .deepdive__content {
+    max-width: 100%;
   }
   
   /* Ensure reverse layout doesn't cause RTL weirdness */
@@ -197,11 +228,32 @@
   }
   
   .deepdive__visual {
-    height: 240px;
+    height: auto;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .deepdive__visual-placeholder,
+  .deepdive__image,
+  .deepdive__grid,
+  .deepdive__card {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
   }
   
   .deepdive__visual-placeholder {
     min-height: 240px;
+  }
+  
+  /* Ensure all media elements are constrained */
+  .deepdive img,
+  .deepdive svg,
+  .deepdive video,
+  .deepdive canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
   }
 }
 

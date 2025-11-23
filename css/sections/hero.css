@@ -3,6 +3,8 @@
   padding: var(--section-padding-desktop) 0;
   background: var(--color-bg);
   position: relative;
+  overflow-x: clip;
+  overflow-x: hidden; /* fallback */
 }
 
 .hero::after {
@@ -24,6 +26,7 @@
 
 .hero__content {
   max-width: 600px;
+  min-width: 0;
 }
 
 .hero__badge {
@@ -66,6 +69,8 @@
 
 .hero__visual {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Hero Visual - Premium radial gradient with glow */
@@ -137,7 +142,17 @@
   }
   
   .hero__inner {
+    grid-template-columns: 1fr;
     gap: var(--space-lg);
+  }
+  
+  .hero__inner > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  
+  .hero__content {
+    max-width: 100%;
   }
   
   .hero__badge {
@@ -169,9 +184,24 @@
     width: 100%;
   }
   
+  .hero__visual,
+  .hero__visual-placeholder,
+  .hero__image,
+  .hero__media,
+  .hero__mockup {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+  
   .hero__visual-placeholder {
     min-height: 240px;
     aspect-ratio: 16 / 10;
+  }
+  
+  .hero__visual-placeholder::before {
+    right: -10%;
+    width: 60%;
   }
 }
 
