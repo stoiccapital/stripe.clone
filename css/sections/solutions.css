@@ -1,0 +1,117 @@
+/* Solutions Section */
+.solutions {
+  background: var(--color-bg);
+  position: relative;
+}
+
+.solutions::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.06) 50%, transparent);
+}
+
+.solutions__header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto var(--space-xxl);
+}
+
+.solutions__title {
+  margin-bottom: var(--space-md);
+}
+
+.solutions__description {
+  font-size: 17px;
+  color: rgba(0, 0, 0, 0.75);
+  line-height: var(--line-height-relaxed);
+}
+
+.solutions__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-md);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.solutions__grid.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.solution-card {
+  padding: var(--card-padding);
+  background: #FFFFFF;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0);
+  position: relative;
+}
+
+.solution-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.solution-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.solution-card:hover::before {
+  opacity: 1;
+}
+
+.solution-card__title {
+  font-size: 22px;
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-sm);
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.solution-card__description {
+  font-size: 17px;
+  color: rgba(0, 0, 0, 0.75);
+  line-height: var(--line-height-relaxed);
+}
+
+@media (max-width: 768px) {
+  .solutions__header {
+    margin-bottom: var(--space-xl);
+  }
+  
+  .solutions__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+  
+  .solution-card {
+    padding: var(--space-md) var(--space-sm);
+  }
+  
+  .solution-card__title {
+    font-size: 20px;
+    margin-bottom: var(--space-xs);
+  }
+  
+  .solution-card__description {
+    font-size: 16px;
+  }
+}
+

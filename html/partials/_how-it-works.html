@@ -1,0 +1,27 @@
+<section class="how-it-works">
+  <div class="container">
+    <div class="how-it-works__inner">
+      <div class="how-it-works__content">
+        <span class="how-it-works__label">Developers</span>
+        <h2 class="how-it-works__title">Built for developers, by developers</h2>
+        <p class="how-it-works__description">
+          Stripe's clean, well-documented APIs make it easy to integrate payments into your application. Get started in minutes with our comprehensive documentation and code examples.
+        </p>
+        <a href="#docs" class="btn btn--primary" style="background: white; color: var(--color-primary);">View documentation</a>
+      </div>
+      <div class="how-it-works__code">
+        <pre>const stripe = require('stripe')('sk_test_...');
+
+const paymentIntent = await stripe.paymentIntents.create({
+  amount: 2000,
+  currency: 'usd',
+  payment_method_types: ['card'],
+});
+
+// Handle payment confirmation
+</pre>
+      </div>
+    </div>
+  </div>
+</section>
+

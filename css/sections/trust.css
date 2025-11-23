@@ -1,0 +1,47 @@
+/* Trust Strip */
+.trust {
+  padding: var(--space-xl) 0;
+  background: var(--color-bg-subtle);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+
+.trust::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.04) 50%, transparent);
+}
+
+.trust__label {
+  text-align: center;
+  font-size: var(--font-size-small);
+  color: var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-lg);
+}
+
+@media (max-width: 768px) {
+  .trust {
+    padding: var(--space-lg) 0;
+  }
+  
+  .trust__label {
+    margin-bottom: var(--space-md);
+    font-size: 12px;
+  }
+  
+  .logo-grid {
+    gap: var(--space-md);
+  }
+  
+  .logo-grid__item {
+    font-size: 12px;
+  }
+}
+

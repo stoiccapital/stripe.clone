@@ -1,0 +1,181 @@
+/* Navigation */
+.nav {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-stroke);
+  z-index: 1000;
+  padding: var(--space-md) 0;
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  position: relative;
+  flex-wrap: nowrap;
+}
+
+.nav__logo {
+  font-size: 20px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex: 1;
+  justify-content: center;
+  flex-direction: row;
+}
+
+.nav__link {
+  font-size: var(--font-size-small);
+  color: rgba(0, 0, 0, 0.5);
+  transition: color 0.2s ease;
+}
+
+.nav__link:hover {
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-direction: row;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Desktop: dropdown is NOT a dropdown — it behaves as inline layout */
+.nav__dropdown {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: center; /* keeps links centered */
+  gap: var(--space-lg);
+}
+
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-xs);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 1001;
+}
+
+.nav__toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+}
+
+/* Mobile Navigation - Pure CSS */
+@media (max-width: 768px) {
+  .nav {
+    padding: var(--space-sm) 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  
+  .nav__dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--color-stroke);
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0.3s;
+    box-shadow: var(--shadow-lg);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav__links,
+  .nav__actions {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    background: transparent;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+  
+  .nav__link {
+    padding: 10px 0;
+    font-size: 16px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav__actions {
+    border-top: 1px solid var(--color-stroke);
+    margin-top: var(--space-sm);
+    padding-top: var(--space-md);
+    gap: var(--space-sm);
+  }
+  
+  .nav__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav--open .nav__dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav__toggle {
+    display: flex;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Hamburger animation */
+  .nav--open .nav__toggle span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+
+  .nav--open .nav__toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav--open .nav__toggle span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+}
+

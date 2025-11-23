@@ -1,0 +1,109 @@
+/* Pricing Section */
+.pricing {
+  background: var(--color-bg-subtle);
+  position: relative;
+}
+
+.pricing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.04) 50%, transparent);
+}
+
+.pricing__header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto var(--space-xxl);
+}
+
+.pricing__title {
+  margin-bottom: var(--space-md);
+}
+
+.pricing__description {
+  font-size: 17px;
+  color: rgba(0, 0, 0, 0.75);
+  line-height: var(--line-height-relaxed);
+}
+
+.pricing__explainer {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xxl);
+  padding: var(--space-lg) 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.pricing__explainer-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.pricing__explainer-icon {
+  color: var(--color-success);
+  font-weight: var(--font-weight-semibold);
+  font-size: 18px;
+}
+
+.pricing__explainer-text {
+  font-size: var(--font-size-small);
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-lg);
+  max-width: 1000px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.pricing__grid.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .pricing__header {
+    margin-bottom: var(--space-xl);
+  }
+  
+  .pricing__description {
+    font-size: 16px;
+  }
+  
+  .pricing__explainer {
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+    padding: var(--space-md) 0;
+    align-items: center;
+  }
+  
+  .pricing__explainer-item {
+    font-size: 14px;
+  }
+  
+  .pricing__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    max-width: 100%;
+  }
+  
+  /* Prevent horizontal overflow */
+  .pricing-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
